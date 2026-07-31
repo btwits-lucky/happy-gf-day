@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Journey Me and U❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating background hearts -->
+    <div id="hearts"></div>
+
+    <!-- MAIN GAME -->
+    <main class="game-container">
+
+        <!-- ========================= -->
+        <!-- SCREEN 1: WELCOME -->
+        <!-- ========================= -->
+
+        <section id="screen1" class="screen active">
+
+            <div class="emoji">💕</div>
+
+            <h1>Our Little Journey</h1>
+
+            <p class="subtitle">
+                A little something I made for someone
+                who means more to me than words can explain.
+            </p>
+
+            <button class="main-btn"
+                    onclick="goToScreen(1,2)">
+                Begin Our Journey 💗
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 2: APPRECIATION -->
+        <!-- ========================= -->
+
+        <section id="screen2" class="screen">
+
+            <div class="emoji">🌷</div>
+
+            <h1>Before We Begin...</h1>
+
+            <div class="intro-text">
+
+                <p>
+                    Before I ask you anything, there's something
+                    I want you to know.
+                </p>
+
+                <p>
+                    I made this little experience because
+                    sometimes a simple "thank you" isn't enough.
+                </p>
+
+                <p>
+                    You've been there for me through moments
+                    when things weren't easy, and I don't ever
+                    want you to think that I take that for granted.
+                </p>
+
+                <p>
+                    So today, I want to appreciate you,
+                    listen to you, and remind you just how much
+                    you mean to me. ❤️
+                </p>
+
+            </div>
+
+            <button class="main-btn"
+                    onclick="goToScreen(2,3)">
+                I Have Something To Say 💌
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 3: LETTER -->
+        <!-- ========================= -->
+
+        <section id="screen3" class="screen">
+
+            <div class="emoji">💌</div>
+
+            <h1>Happy Girlfriend's Day ❤️</h1>
+
+            <div id="letter">
+
+                <p>
+                    Happy Girlfriend's Day to my baby 🥹❤️
+                    Today is just another excuse for me to remind
+                    you how grateful I am that you're in my life 🤧💕.
+                </p>
+
+                <p>
+                    Thank you for being more than just my girlfriend,
+                    but also my best friend, my comfort, my safe place
+                    and the person I can always count on 🫂❤️‍🩹.
+                </p>
+
+                <p>
+                    Thank you for all the laughs, the random
+                    conversations, the late-night talks, the little
+                    moments, the reassurance, and even the silly
+                    arguments that somehow make our story ours 😂💕.
+                </p>
+
+                <p>
+                    You've been there for me during some of my hardest
+                    moments and you've made me feel seen, appreciated
+                    and loved when I needed it the most 🥹🤍.
+                </p>
+
+                <p>
+                    I know things haven't always been easy, especially
+                    with the distance, school and everything life keeps
+                    throwing at us 😭📚, but through all of it I still
+                    wouldn't trade what we have for anything.
+                </p>
+
+                <p>
+                    I love the way you make me feel comfortable enough
+                    to be myself, and I hope you always feel that same
+                    safety and love with me ❤️.
+                </p>
+
+                <p>
+                    Thank you for choosing me, for trusting me,
+                    for being patient with me and for continuing to
+                    believe in us even when things get hard 🥺🫂.
+                </p>
+
+                <p>
+                    I don't know what the future has planned for us,
+                    but I know one thing... I'm grateful that I get
+                    to call you mine right now, and I'll keep cherishing
+                    every moment we get together 🤍♾️.
+                </p>
+
+                <p>
+                    Happy Girlfriend's Day, my love 🥰😘💕.
+                    You deserve to know how special you are,
+                    not just today but every single day.
+                </p>
+
+                <p class="final-line">
+                    I love youuuuu so so so much baby 🥹❤️♾️
+                </p>
+
+            </div>
+
+            <button class="main-btn"
+                    onclick="goToScreen(3,4)">
+                Now I Want To Hear From You 💭
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 4: HER NAME -->
+        <!-- ========================= -->
+
+        <section id="screen4" class="screen">
+
+            <div class="emoji">📝</div>
+
+            <h1>Let's Make This About You</h1>
+
+            <p class="subtitle">
+                First, tell me your name.
+            </p>
+
+            <input
+                type="text"
+                id="herName"
+                placeholder="Your name..."
+                autocomplete="name"
+            >
+
+            <button class="main-btn"
+                    onclick="saveName()">
+                Continue 💕
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 5: BIRTHDAY -->
+        <!-- ========================= -->
+
+        <section id="screen5" class="screen">
+
+            <div class="emoji">🎂</div>
+
+            <h1>One More Little Detail</h1>
+
+            <p class="subtitle">
+                When is your birthday?
+            </p>
+
+            <input
+                type="date"
+                id="birthDate"
+            >
+
+            <button class="main-btn"
+                    onclick="saveBirthDate()">
+                That's Me 🎀
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 6: QUESTIONS -->
+        <!-- ========================= -->
+
+        <section id="screen6" class="screen">
+
+            <div class="emoji">💭</div>
+
+            <h1>Let's Talk About Us</h1>
+
+            <p class="subtitle">
+                There are no wrong answers here.
+                Just be honest with me. ❤️
+            </p>
+
+            <button class="main-btn"
+                    onclick="startQuestions()">
+                I'm Ready 💗
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 7: QUESTION AREA -->
+        <!-- ========================= -->
+
+        <section id="screen7" class="screen">
+
+            <div id="questionNumber"></div>
+
+            <h1 id="questionTitle"></h1>
+
+            <p id="questionDescription"></p>
+
+            <div id="questionArea"></div>
+
+            <button
+                id="questionNext"
+                class="main-btn"
+                onclick="nextQuestion()">
+                Continue ➜
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 8: SUBMISSION -->
+        <!-- ========================= -->
+
+        <section id="screen8" class="screen">
+
+            <div class="emoji">📨</div>
+
+            <h1>Your Answers Are Ready</h1>
+
+            <p class="subtitle">
+
+                You've reached the end of the questions.
+
+                <br><br>
+
+                Your answers will be sent to me when you
+                choose to submit them.
+
+            </p>
+
+            <button class="main-btn"
+                    onclick="submitAnswers()">
+                📨 Send My Answers
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="goToScreen(8,7)">
+                ← Go Back
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 9: THANK YOU -->
+        <!-- ========================= -->
+
+        <section id="screen9" class="screen">
+
+            <div class="emoji">🥹</div>
+
+            <h1>Thank You For Being Honest</h1>
+
+            <p class="subtitle">
+
+                Your answers mean more to me than you probably
+                realize.
+
+                <br><br>
+
+                But we're not finished yet...
+
+            </p>
+
+            <button class="main-btn"
+                    onclick="goToScreen(9,10)">
+                There's More 🌹
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 10: ROSE GARDEN -->
+        <!-- ========================= -->
+
+        <section id="screen10" class="screen">
+
+            <div class="emoji">🌹</div>
+
+            <h1>A Garden For You</h1>
+
+            <p class="subtitle">
+                Tap the garden and watch it grow.
+            </p>
+
+            <div id="roseGarden"></div>
+
+            <button
+                class="main-btn"
+                onclick="growGarden()">
+                🌹 Grow The Garden
+            </button>
+
+            <button
+                id="gardenContinue"
+                class="main-btn hidden"
+                onclick="goToScreen(10,11)">
+                Continue ❤️
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 11: FINAL SURPRISE -->
+        <!-- ========================= -->
+
+        <section id="screen11" class="screen">
+
+            <div class="emoji">🎁</div>
+
+            <h1>One Last Thing...</h1>
+
+            <p class="subtitle">
+                You made it all the way here.
+            </p>
+
+            <div id="giftBox"
+                 onclick="openGift()">
+
+                🎁
+
+            </div>
+
+            <p id="giftHint">
+                Tap the gift 🎁
+            </p>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SCREEN 12: END -->
+        <!-- ========================= -->
+
+        <section id="screen12" class="screen">
+
+            <div class="emoji">❤️</div>
+
+            <h1>Happy Girlfriend's Day</h1>
+
+            <div class="final-message">
+
+                <p>
+                    I'm proud of you.
+                </p>
+
+                <p>
+                    Proud of how far you've come,
+                    proud of the things you do,
+                    proud of the person you are becoming,
+                    and proud of everything you continue
+                    to accomplish.
+                </p>
+
+                <p>
+                    Thank you for staying when things were hard.
+                    Thank you for believing when things weren't
+                    always easy.
+                </p>
+
+                <p>
+                    I love you from deep down,
+                    and I hope you never forget that.
+                </p>
+
+                <p class="big-love">
+                    Happy Girlfriend's Day, baby. ❤️♾️
+                </p>
+
+            </div>
+
+            <div id="finalHearts"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

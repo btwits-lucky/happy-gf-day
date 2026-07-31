@@ -1,0 +1,891 @@
+/* =========================================
+   OUR LITTLE JOURNEY
+   Girlfriend's Day Quest
+   PART 2 — STYLE.CSS
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 105, 180, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 100, 0.15), transparent 30%),
+        linear-gradient(135deg, #160b18, #2b0f25, #160817);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   FLOATING HEARTS
+   ========================================= */
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
+.game-container {
+    position: relative;
+    z-index: 2;
+
+    width: 92%;
+    max-width: 900px;
+
+    min-height: 620px;
+
+    margin: 30px auto;
+
+    padding: 45px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   SCREENS
+   ========================================= */
+
+.screen {
+    width: 100%;
+    text-align: center;
+
+    display: none;
+
+    animation: screenIn 0.7s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.emoji {
+    font-size: 70px;
+    margin-bottom: 15px;
+
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 58px);
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #ffb6d9,
+        #ff6fae,
+        #fff
+    );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: shineText 5s linear infinite;
+}
+
+@keyframes shineText {
+
+    to {
+        background-position: 250% center;
+    }
+}
+
+.subtitle {
+    max-width: 700px;
+
+    margin: 0 auto 35px;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    color: #f8dce9;
+}
+
+/* =========================================
+   APPRECIATION TEXT
+   ========================================= */
+
+.intro-text {
+    max-width: 700px;
+
+    margin: 0 auto 30px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    line-height: 1.9;
+
+    font-size: 18px;
+
+    color: #ffeaf4;
+}
+
+.intro-text p {
+    margin-bottom: 18px;
+}
+
+.intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   LETTER
+   ========================================= */
+
+#letter {
+    max-height: 440px;
+
+    overflow-y: auto;
+
+    text-align: left;
+
+    padding: 30px;
+
+    margin: 0 auto 30px;
+
+    max-width: 760px;
+
+    border-radius: 22px;
+
+    background: rgba(0, 0, 0, 0.18);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    line-height: 1.9;
+
+    font-size: 17px;
+
+    color: #ffeaf4;
+}
+
+#letter p {
+    margin-bottom: 22px;
+}
+
+.final-line {
+    text-align: center;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    color: #ffb6d9;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.main-btn,
+.secondary-btn {
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding: 16px 32px;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    margin: 8px;
+
+    color: white;
+}
+
+.main-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f9a,
+            #ff176f
+        );
+
+    box-shadow:
+        0 10px 30px rgba(255, 23, 111, 0.3);
+}
+
+.main-btn:hover {
+
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 15px 35px rgba(255, 23, 111, 0.45);
+}
+
+.main-btn:active {
+
+    transform: scale(0.96);
+}
+
+.secondary-btn {
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.secondary-btn:hover {
+
+    background: rgba(255, 255, 255, 0.2);
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   INPUTS
+   ========================================= */
+
+input,
+textarea,
+select {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    margin: 15px auto 25px;
+
+    padding: 17px 20px;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+
+    color: #d8b8c8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+
+    border-color: #ff6fae;
+
+    box-shadow:
+        0 0 20px rgba(255, 111, 174, 0.2);
+
+    transform: translateY(-2px);
+}
+
+/* Fix date input appearance */
+
+input[type="date"] {
+
+    color-scheme: dark;
+}
+
+/* =========================================
+   QUESTIONS
+   ========================================= */
+
+#questionNumber {
+
+    color: #ff8fbd;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+#questionTitle {
+
+    margin-bottom: 12px;
+}
+
+#questionDescription {
+
+    color: #e9c8d9;
+
+    font-size: 17px;
+
+    margin-bottom: 25px;
+
+    line-height: 1.7;
+}
+
+#questionArea {
+
+    max-width: 700px;
+
+    margin: 0 auto 25px;
+}
+
+/* Answer choices */
+
+.answer-option {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 17px;
+
+    margin: 12px 0;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    background: rgba(255, 255, 255, 0.07);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+.answer-option:hover {
+
+    background: rgba(255, 111, 174, 0.18);
+
+    border-color: #ff6fae;
+
+    transform: translateY(-2px);
+}
+
+.answer-option.selected {
+
+    background: rgba(255, 79, 154, 0.3);
+
+    border-color: #ff6fae;
+
+    box-shadow:
+        0 0 20px rgba(255, 79, 154, 0.2);
+}
+
+/* =========================================
+   HIDDEN
+   ========================================= */
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   ROSE GARDEN
+   ========================================= */
+
+#roseGarden {
+
+    min-height: 220px;
+
+    max-width: 760px;
+
+    margin: 20px auto;
+
+    border-radius: 25px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(20, 100, 45, 0.3),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            to top,
+            rgba(20, 45, 30, 0.5),
+            rgba(80, 20, 55, 0.1)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rose {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    font-size: 45px;
+
+    animation:
+        roseGrow 0.8s ease,
+        roseSway 3s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 12px rgba(255, 60, 140, 0.6)
+        );
+}
+
+@keyframes roseGrow {
+
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes roseSway {
+
+    0%,
+    100% {
+        rotate: -3deg;
+    }
+
+    50% {
+        rotate: 3deg;
+    }
+}
+
+/* =========================================
+   GIFT
+   ========================================= */
+
+#giftBox {
+
+    font-size: 130px;
+
+    cursor: pointer;
+
+    display: inline-block;
+
+    margin: 30px;
+
+    transition: 0.4s;
+
+    filter:
+        drop-shadow(
+            0 15px 25px rgba(0, 0, 0, 0.35)
+        );
+
+    animation: giftBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+#giftBox:hover {
+
+    transform: scale(1.15);
+
+    filter:
+        drop-shadow(
+            0 0 30px rgba(255, 100, 180, 0.7)
+        );
+}
+
+#giftHint {
+
+    color: #ffc4df;
+
+    font-size: 16px;
+}
+
+/* =========================================
+   FINAL MESSAGE
+   ========================================= */
+
+.final-message {
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    line-height: 2;
+
+    font-size: 18px;
+
+    color: #ffe9f3;
+}
+
+.final-message p {
+
+    margin-bottom: 20px;
+}
+
+.big-love {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: #ff9bc4;
+}
+
+/* =========================================
+   CONFETTI
+   ========================================= */
+
+.confetti {
+
+    position: fixed;
+
+    width: 10px;
+
+    height: 10px;
+
+    top: -20px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   GLOWING FINAL HEARTS
+   ========================================= */
+
+.final-heart {
+
+    display: inline-block;
+
+    font-size: 35px;
+
+    margin: 8px;
+
+    animation:
+        finalHeart 1.5s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(255, 90, 160, 0.7)
+        );
+}
+
+@keyframes finalHeart {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+/* =========================================
+   SCROLLBARS
+   ========================================= */
+
+#letter::-webkit-scrollbar {
+
+    width: 7px;
+}
+
+#letter::-webkit-scrollbar-track {
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border-radius: 10px;
+}
+
+#letter::-webkit-scrollbar-thumb {
+
+    background: rgba(255, 105, 170, 0.5);
+
+    border-radius: 10px;
+}
+
+/* =========================================
+   MOBILE PHONE DESIGN
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        min-height: 100svh;
+    }
+
+    .game-container {
+
+        width: 94%;
+
+        min-height: 90svh;
+
+        margin: 15px auto;
+
+        padding: 25px 18px;
+
+        border-radius: 24px;
+    }
+
+    .emoji {
+
+        font-size: 55px;
+    }
+
+    h1 {
+
+        font-size: 34px;
+
+        line-height: 1.2;
+    }
+
+    .subtitle {
+
+        font-size: 16px;
+
+        line-height: 1.7;
+    }
+
+    .intro-text {
+
+        padding: 20px;
+
+        font-size: 16px;
+
+        line-height: 1.8;
+    }
+
+    #letter {
+
+        padding: 20px;
+
+        max-height: 48vh;
+
+        font-size: 16px;
+
+        line-height: 1.8;
+    }
+
+    .main-btn,
+    .secondary-btn {
+
+        width: 90%;
+
+        padding: 15px 20px;
+
+        font-size: 16px;
+    }
+
+    input,
+    textarea,
+    select {
+
+        font-size: 16px;
+
+        padding: 15px;
+    }
+
+    #giftBox {
+
+        font-size: 100px;
+    }
+
+    #roseGarden {
+
+        min-height: 200px;
+    }
+
+    .rose {
+
+        font-size: 38px;
+    }
+
+    .final-message {
+
+        padding: 22px;
+
+        font-size: 16px;
+
+        line-height: 1.8;
+    }
+
+    .big-love {
+
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
+
+@media (max-width: 400px) {
+
+    .game-container {
+
+        padding: 20px 13px;
+    }
+
+    h1 {
+
+        font-size: 29px;
+    }
+
+    .emoji {
+
+        font-size: 48px;
+    }
+
+    .subtitle {
+
+        font-size: 15px;
+    }
+
+    #letter {
+
+        font-size: 15px;
+
+        padding: 17px;
+    }
+
+    #giftBox {
+
+        font-size: 85px;
+    }
+}
